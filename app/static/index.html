@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>AI Access Hub</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">AI</div>
+      <div class="brand-copy"><strong>AI Access Hub</strong><span>Персональный ИИ-помощник</span></div>
+      <div id="status" class="status hidden"><i></i><span>Доступ активен</span></div>
+    </header>
+
+    <section id="loginView" class="login-card">
+      <div class="eyebrow">ВРЕМЕННЫЙ ДОСТУП</div>
+      <h1>Войдите в свой чат</h1>
+      <p class="muted">Введите персональный код, который вы получили после оформления заказа.</p>
+      <form id="loginForm">
+        <label for="code">Код доступа</label>
+        <input id="code" name="code" type="text" autocomplete="one-time-code" placeholder="ABCD-EFGH-JKLM" maxlength="24" required>
+        <button type="submit" class="primary">Открыть чат</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+      <p class="fineprint">Код персональный. Не пересылайте его другим людям.</p>
+    </section>
+
+    <section id="chatView" class="chat-card hidden">
+      <div class="chat-heading">
+        <div><h1>Новый диалог</h1><p id="timeLeft" class="muted">Проверяем срок доступа…</p></div>
+        <button id="logoutBtn" class="ghost" type="button">Выйти</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="welcome"><div class="spark">✦</div><h2>Чем помочь?</h2><p>Задайте вопрос, попросите объяснить тему или помочь с текстом и кодом.</p></div>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Напишите сообщение…" required></textarea>
+        <button id="sendBtn" type="submit" aria-label="Отправить">↑</button>
+      </form>
+      <div class="chat-foot"><span>Не вводите пароли и конфиденциальные данные.</span><button id="clearBtn" type="button" class="text-button">Очистить историю</button></div>
+    </section>
+    <footer>AI Access Hub · Доступ работает только в пределах оплаченного времени</footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
